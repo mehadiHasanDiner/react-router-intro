@@ -9,6 +9,7 @@ import Root from "./components/Root/Root.jsx";
 import Laptops from "./components/Laptops/Laptops.jsx";
 import Users from "./components/Users/Users.jsx";
 import Users2 from "./components/Users2/Users2.jsx";
+import UserDetails from "./components/UserDetails/UserDetails.jsx";
 
 const userPromise = fetch("https://jsonplaceholder.typicode.com/users").then(
   (res) => res.json()
@@ -41,6 +42,12 @@ const router = createBrowserRouter([
           </Suspense>
         ),
       },
+      {
+        path: "users/:userId",
+        loader: ({ params }) =>
+          fetch(`https://jsonplaceholder.typicode.com/users/${params.userId}`),
+        Component: UserDetails,
+      },
     ],
   },
   {
@@ -54,6 +61,10 @@ const router = createBrowserRouter([
   {
     path: "app",
     Component: App,
+  },
+  {
+    path: "*",
+    element: <h3>Not Found: 404 status</h3>,
   },
 ]);
 
